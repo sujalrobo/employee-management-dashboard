@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Management Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><span class="mark">EM</span><div><h1>Employee Management</h1><p>Workforce overview</p></div></div>
+    <span class="today" id="today"></span>
+  </header>
+  <main class="container">
+    <section class="welcome"><div><p class="eyebrow">ADMIN DASHBOARD</p><h2>Manage your team</h2><p>Add, search and manage employee records in one place.</p></div><button id="addTop">+ Add employee</button></section>
+    <section class="stats">
+      <article><span>Total employees</span><strong id="totalCount">0</strong><small>All employee records</small></article>
+      <article><span>Active employees</span><strong id="activeCount">0</strong><small>Currently active</small></article>
+      <article><span>Departments</span><strong id="deptCount">0</strong><small>Unique departments</small></article>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><h3>Team directory</h3><p>Employee records and details</p></div><input id="search" type="search" placeholder="Search name or department..."></div>
+      <div class="table-wrap"><table><thead><tr><th>EMPLOYEE</th><th>EMAIL</th><th>DEPARTMENT</th><th>ROLE</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="employeeRows"></tbody></table></div>
+      <p class="empty" id="empty">No employees found. Add your first employee to get started.</p>
+    </section>
+    <p class="footnote">Demo application · Records are saved in this browser using localStorage.</p>
+  </main>
+  <dialog id="employeeDialog">
+    <form id="employeeForm">
+      <div class="dialog-head"><div><h3>Add employee</h3><p>Enter the employee details below.</p></div><button type="button" class="close" id="closeDialog">×</button></div>
+      <label>Full name<input name="name" required maxlength="60" placeholder="e.g. Aditi Sharma"></label>
+      <label>Email address<input name="email" type="email" required placeholder="name@example.com"></label>
+      <div class="two"><label>Department<select name="department" required><option value="">Select department</option><option>Engineering</option><option>Human Resources</option><option>Sales</option><option>Marketing</option><option>Finance</option><option>Operations</option></select></label>
+      <label>Job role<input name="role" required placeholder="e.g. Software Engineer"></label></div>
+      <label>Status<select name="status"><option>Active</option><option>On leave</option></select></label>
+      <button class="submit" type="submit">Save employee</button>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
